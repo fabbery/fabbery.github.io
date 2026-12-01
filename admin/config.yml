@@ -63,13 +63,14 @@ collections:
                   - { name: released, label: Added on, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}", required: true }
   - name: settings
     label: Site links
-    description: Manage the links used by the Patreon, Pinterest and Instagram buttons
+    description: Manage the links used by the MakerWorld, Patreon, Pinterest and TikTok buttons
     files:
       - name: site
-        label: Patreon, Pinterest and Instagram
+        label: MakerWorld, Patreon, Pinterest and TikTok
         file: content/site.json
         format: json
         fields:
+          - { name: makerworld, label: MakerWorld URL, widget: string, type: url, required: false }
           - { name: patreon, label: Patreon URL, widget: string, type: url, required: false }
           - { name: pinterest, label: Pinterest URL, widget: string, type: url, required: false }
           - { name: instagram, label: Instagram URL, widget: string, type: url, required: false }

@@ -177,6 +177,7 @@ async function loadSiteLinks() {
     const response = await fetch('./content/site.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Site links request failed: ${response.status}`);
     const data = await response.json();
+    setSiteLink('makerworld', data.makerworld);
     setSiteLink('patreon', data.patreon);
     setSiteLink('pinterest', data.pinterest);
     setSiteLink('instagram', data.instagram);
