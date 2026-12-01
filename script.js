@@ -165,23 +165,35 @@ async function loadCatalog() {
 function setSiteLink(name, value) {
   if (typeof value !== 'string') return;
   const trimmedValue = value.trim();
-  if (!/^https?:\/\//i.test(trimmedValue)) return;
+  if (!trimmedValue) return;
+  const normalizedValue = /^https?:\/\//i.test(trimmedValue)
+    ? trimmedValue
+    : `https://${trimmedValue.replace(/^\/+/, '')}`;
+
+  let destination;
+  try {
+    destination = new URL(normalizedValue);
+  } catch {
+    return;
+  }
+  if (!['http:', 'https:'].includes(destination.protocol)) return;
 
   document.querySelectorAll(`[data-site-link="${name}"]`).forEach((link) => {
-    link.href = trimmedValue;
+    link.href = destination.href;
   });
 }
 
 async function loadSiteLinks() {
   try {
-    const response = await fetch('./content/site.json', { cache: 'no-store' });
+    const response = await fetch(`./content/site.json?updated=${Date.now()}`, { cache: 'no-store' });
     if (!response.ok) throw new Error(`Site links request failed: ${response.status}`);
     const data = await response.json();
     setSiteLink('makerworld', data.makerworld);
     setSiteLink('patreon', data.patreon);
     setSiteLink('pinterest', data.pinterest);
     setSiteLink('instagram', data.instagram);
-  } catch {
+  } catch (error) {
+    console.warn('Could not load site links from content/site.json.', error);
     // Keep the safe fallback href values from index.html when settings are unavailable.
   }
 }
