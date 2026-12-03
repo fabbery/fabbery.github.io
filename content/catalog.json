@@ -2,16 +2,21 @@
   "collections": [
     {
       "name": "Kaomoji designs",
+      "name_ru": "Дизайны каомодзи",
       "models": [
         {
           "name": "Tiny ghosts collection",
+          "name_ru": "Коллекция крошечных привидений",
           "text": "When I first opened Blender, I was really keen to create my own toy. At the time, I had no experience with 3D, and it took me about four days to make these simple, minimalist ghosts. They turned out really lovely and were easy to 3D print—and that was the moment I realized how much I enjoy making toys",
+          "text_ru": "Когда я только открыл Blender, мне очень хотелось создать собственную игрушку. Тогда у меня ещё не было опыта в 3D, и на этих простых минималистичных привидений ушло около четырёх дней. Они получились милыми и простыми в печати — именно тогда я понял, как мне нравится создавать игрушки.",
           "photo": "/photos/8d809584be7c4cc824b553f23b0c5615.webp",
           "released": "2026-11-19"
         },
         {
           "name": "Tiny pumpkins collection",
+          "name_ru": "Коллекция крошечных тыкв",
           "text": "Following Halloween 2026, I had the idea to create some cute pumpkins featuring kaomoji (Japanese-style) faces. The collection includes 5 designs, each with a different face. They stand about 4 cm tall and are perfect as small figurines or keychains",
+          "text_ru": "После Хэллоуина 2026 года мне захотелось сделать милые тыквы с каомодзи — японскими выразительными мордочками. В коллекции пять вариантов, каждый со своим выражением. Высота каждой тыквы — около 4 см: они подойдут для полки, рабочего стола или в подарок.",
           "photo": "/photos/render_main_new.webp",
           "released": "2026-11-19"
         }

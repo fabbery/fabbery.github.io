@@ -5,15 +5,136 @@ const modalDetails = document.querySelector('.modal-details');
 const modalTitle = document.querySelector('#lightbox-title');
 const modalDescription = document.querySelector('#lightbox-description');
 const modalClose = document.querySelector('.modal-close');
-const latestGrid = document.querySelector('#latest-grid');
 const catalogGroups = document.querySelector('#catalog-groups');
 const modelCount = document.querySelector('.count-value');
+const countLabel = document.querySelector('.count-label');
 let lastImageTrigger = null;
 let isClosingPreview = false;
+let currentLanguage = 'en';
+let currentCatalog = {};
+let siteLinksData = {};
+
+try {
+  currentLanguage = localStorage.getItem('fabbery-language') === 'ru' ? 'ru' : 'en';
+} catch {
+  currentLanguage = 'en';
+}
+
+const translations = {
+  en: {
+    brandName: 'FABBERY',
+    pageTitle: 'FABBERY — 3D models for printing',
+    pageDescription: 'FABBERY — original 3D models designed to take shape.',
+    countLabel: 'models released', heroTitle: 'Welcome to fabbery', heroSubtitle: 'Explore the catalogue of models that take shape',
+    joinPlatform: 'Join Patreon',
+    heroNote1Title: 'Small worlds', heroNote1Text: 'Tiny characters, collectibles and playful objects.',
+    heroNote2Title: 'Built to scale', heroNote2Text: 'From architectural miniatures to display models.',
+    heroNote3Title: 'Design with purpose', heroNote3Text: 'Form, function and printability considered together.',
+    heroNote4Title: 'Room to explore', heroNote4Text: 'New ideas can move from one category to another.',
+    platformsTitle: 'More from the studio', platformsIntro: 'Browse open designs, visual work, short videos and expanded catalog access.',
+    makerworldText: 'Open designs and printable models.', makerworldCta: 'Browse MakerWorld',
+    pinterestText: 'A gallery of models, renders and photos.', pinterestCta: 'View the gallery',
+    tiktokText: 'Short videos, process clips and studio moments.', tiktokCta: 'Watch on TikTok',
+    membershipCardTitle: 'Patreon', membershipCardText: 'Extended catalog access and commercial-use options.', membershipCardCta: 'Open Patreon',
+    otherMembershipNote: 'For the Russian-language version, membership is available on Boosty.', otherMembershipCta: 'Visit Boosty',
+    collabTitle: 'Commissions & collaborations', collabText: "Have an idea for a custom 3D model, architectural miniature or product design? Let's discuss how to bring it to life together.",
+    writeEmail: 'Write an email', copySuccess: 'Email copied', copyFailure: 'Could not copy email',
+    benefitsTitle: 'What you get with Patreon',
+    benefitsIntro: 'All models featured here are included in my paid Patreon membership - join the community and discover access to the full collection',
+    benefit1Title: 'Full collection access', benefit1Text: 'Access to the complete collection of fabbery designs',
+    benefit2Title: 'Vote on upcoming designs', benefit2Text: 'Help shape future releases by voting on new designs',
+    benefit3Title: 'Commercial use and sales', benefit3Text: 'Permission to use the models commercially and sell your printed creations',
+    membershipDetails: 'Besides the models themselves, the paid Patreon membership also includes my personal 3MF file, with settings adapted and tested by me on a Bambu Lab A1 mini, as well as high-quality photos and renders you can use for personal and commercial purposes.',
+    catalogTitle: 'A complete gallery of 3D-printable designs', aboutTitle: 'About fabbery',
+    aboutText: 'FABBERY is the name behind each original design. I create 3D models across many directions — from playful toys to architectural miniatures, display pieces and practical objects. Every design is developed with its form, structure and printing process in mind, so an idea can move from the screen into the real world.',
+    copyright: '2026 FABBERY · All photos and models are original works',
+    languageLabel: 'Language selection', closePreview: 'Close image preview', previewLabel: 'Image preview', homeLabel: 'Fabbery home', linksLabel: 'Fabbery links',
+    noImage: 'No image', emptyName: 'Model title', emptyDescription: 'Model description',
+  },
+  ru: {
+    brandName: 'ФАБРИКА',
+    pageTitle: 'ФАБРИКА — 3D-модели для печати',
+    pageDescription: 'ФАБРИКА — авторские 3D-модели, созданные для воплощения в реальности.',
+    countLabel: 'моделей в каталоге', heroTitle: 'Добро пожаловать в фабрику', heroSubtitle: 'Откройте каталог моделей, которые обретают форму',
+    joinPlatform: 'Подписаться на Boosty',
+    heroNote1Title: 'Игрушки и персонажи', heroNote1Text: 'Небольшие фигурки, коллекционные серии и вещи с характером.',
+    heroNote2Title: 'Макеты и миниатюры', heroNote2Text: 'Архитектура, предметы интерьера и модели для витрины.',
+    heroNote3Title: 'Продумано для печати', heroNote3Text: 'Форма, конструкция и технология печати связаны в одном дизайне.',
+    heroNote4Title: 'Без границ жанра', heroNote4Text: 'Каталог объединяет разные идеи и направления.',
+    platformsTitle: 'Проекты на разных площадках', platformsIntro: 'Открытые модели, визуальные материалы, видео и расширенный доступ к каталогу.',
+    makerworldText: 'Каталог открытых разработок и моделей для печати.', makerworldCta: 'Открыть MakerWorld',
+    pinterestText: 'Галерея моделей, рендеров и фотографий.', pinterestCta: 'Открыть Pinterest',
+    tiktokText: 'Видео, нарезки процесса и короткие ролики.', tiktokCta: 'Смотреть TikTok',
+    membershipCardTitle: 'Boosty', membershipCardText: 'Расширенный доступ к каталогу и условия коммерческого использования моделей.', membershipCardCta: 'Открыть Boosty',
+    otherMembershipNote: 'Для англоязычной версии сайта подписка также доступна на Patreon.', otherMembershipCta: 'Открыть Patreon',
+    collabTitle: 'Сотрудничество и заказы', collabText: 'Есть идея для собственной 3D-модели, архитектурного макета или предметного дизайна? Давайте обсудим, как воплотить её в жизнь.',
+    writeEmail: 'Написать письмо', copySuccess: 'Почта скопирована', copyFailure: 'Не удалось скопировать почту',
+    benefitsTitle: 'Что даёт подписка на Boosty',
+    benefitsIntro: 'В подписке Boosty доступны модели из каталога, материалы к ним и участие в выборе будущих релизов.',
+    benefit1Title: 'Доступ ко всей коллекции', benefit1Text: 'Полная коллекция 3D-моделей доступна по подписке.',
+    benefit2Title: 'Выбор новых идей', benefit2Text: 'Голосуйте за направления и модели для будущих релизов.',
+    benefit3Title: 'Коммерческое использование', benefit3Text: 'Условия для коммерческого использования моделей и продажи напечатанных изделий указаны в лицензии.',
+    membershipDetails: 'В подписку входят 3MF-файлы с настройками, проверенными на Bambu Lab A1 mini, а также фотографии и рендеры для личного и коммерческого использования.',
+    catalogTitle: 'Галерея разработок и моделей', aboutTitle: 'О ФАБРИКЕ',
+    aboutText: 'ФАБРИКА — название, под которым создаются авторские 3D-модели для печати. Каталог объединяет игрушки, архитектурные макеты, предметы интерьера и практичные вещи. В каждом дизайне продуманы форма, конструкция и технология печати — от идеи на экране до готового предмета.',
+    copyright: '2026 ФАБРИКА · Все фотографии и модели — оригинальные работы',
+    languageLabel: 'Выбор языка', closePreview: 'Закрыть просмотр изображения', previewLabel: 'Просмотр изображения', homeLabel: 'На главную FABBERY', linksLabel: 'Ссылки FABBERY',
+    noImage: 'Нет изображения', emptyName: 'Название модели', emptyDescription: 'Описание модели',
+  },
+};
+
+function applyLanguage(language, persist = true) {
+  currentLanguage = language === 'ru' ? 'ru' : 'en';
+  const copy = translations[currentLanguage];
+  document.documentElement.lang = currentLanguage;
+  document.title = copy.pageTitle;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', copy.pageDescription);
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const translated = copy[element.dataset.i18n];
+    if (translated) element.textContent = translated;
+  });
+  document.querySelectorAll('[data-language]').forEach((button) => {
+    const active = button.dataset.language === currentLanguage;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  const languageSwitch = document.querySelector('.language-switch');
+  languageSwitch?.setAttribute('aria-label', copy.languageLabel);
+  languageSwitch?.classList.toggle('is-ru', currentLanguage === 'ru');
+  languageSwitch?.classList.toggle('is-en', currentLanguage === 'en');
+  updateMembershipLinks();
+  document.querySelector('.brand')?.setAttribute('aria-label', copy.homeLabel);
+  document.querySelector('.home-actions')?.setAttribute('aria-label', copy.linksLabel);
+  document.querySelector('.modal-close')?.setAttribute('aria-label', copy.closePreview);
+  document.querySelector('.modal-image')?.setAttribute('aria-label', copy.previewLabel);
+  if (persist) {
+    try { localStorage.setItem('fabbery-language', currentLanguage); } catch {}
+  }
+  renderCatalog(currentCatalog);
+}
+
+async function loadTranslations() {
+  try {
+    const response = await fetch('./content/translations.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Translations request failed: ${response.status}`);
+    const data = await response.json();
+    ['en', 'ru'].forEach((language) => {
+      if (!data?.[language] || typeof data[language] !== 'object') return;
+      Object.entries(data[language]).forEach(([key, value]) => {
+        if (typeof value === 'string' && value.trim()) translations[language][key] = value;
+      });
+    });
+    applyLanguage(currentLanguage, false);
+  } catch (error) {
+    console.warn('Could not load site translations from content/translations.json.', error);
+  }
+}
 
 const fallbackModels = Array.from({ length: 12 }, () => ({
   name: 'Model title',
+  name_ru: 'Название модели',
   text: 'Model description',
+  text_ru: 'Описание модели',
   photo: '',
 }));
 
@@ -23,7 +144,7 @@ function resolvePhoto(photo) {
   return `/${photo.replace(/^\.?\//, '')}`;
 }
 
-function appendModelVisual(container, model, compact = false) {
+function appendModelVisual(container, model) {
   const photo = resolvePhoto(model.photo);
   container.dataset.title = model.name;
   container.dataset.description = model.text;
@@ -40,28 +161,11 @@ function appendModelVisual(container, model, compact = false) {
   }
 
   const icon = document.createElement('span');
-  icon.className = `showcase-icon${compact ? ' card-icon' : ''}`;
+  icon.className = 'showcase-icon';
   icon.setAttribute('aria-hidden', 'true');
   const label = document.createElement('span');
-  label.textContent = 'No image';
+  label.textContent = translations[currentLanguage].noImage;
   container.append(icon, label);
-}
-
-function createLatestCard(model) {
-  const card = document.createElement('article');
-  card.className = 'featured-card';
-
-  const image = document.createElement('div');
-  image.className = 'featured-image';
-  image.setAttribute('role', 'img');
-  appendModelVisual(image, model, true);
-
-  const title = document.createElement('h3');
-  title.textContent = model.name;
-  const description = document.createElement('p');
-  description.textContent = model.text;
-  card.append(image, title, description);
-  return card;
 }
 
 function createGallerySlot(model) {
@@ -74,7 +178,9 @@ function createGallerySlot(model) {
 function normalizeModels(models) {
   return (Array.isArray(models) ? models : []).map((model) => ({
     name: String(model?.name || 'Model title'),
+    name_ru: String(model?.name_ru || ''),
     text: String(model?.text || 'Model description'),
+    text_ru: String(model?.text_ru || ''),
     photo: typeof model?.photo === 'string' ? model.photo : '',
     released: String(model?.released || ''),
   }));
@@ -84,6 +190,7 @@ function normalizeCollections(data) {
   if (Array.isArray(data?.collections) && data.collections.length) {
     return data.collections.map((collection, index) => ({
       name: String(collection?.name || `Collection ${index + 1}`),
+      name_ru: String(collection?.name_ru || ''),
       models: normalizeModels(collection?.models),
     }));
   }
@@ -99,7 +206,7 @@ function createFallbackCollections(collections) {
   const names = collections.length
     ? collections.map((collection) => collection.name)
     : ['Featured models', 'More models'];
-  const fallbackCollections = names.map((name) => ({ name, models: [] }));
+  const fallbackCollections = names.map((name) => ({ name, name_ru: name === 'Featured models' ? 'Избранные модели' : name === 'More models' ? 'Другие модели' : name, models: [] }));
   const targetCollections = fallbackCollections.length
     ? fallbackCollections
     : [{ name: 'Featured models', models: [] }];
@@ -136,17 +243,17 @@ function renderCatalog(data) {
   const displayCollections = catalogModels.length
     ? catalogCollections
     : createFallbackCollections(catalogCollections);
-  const displayModels = displayCollections.flatMap((collection) => collection.models);
-
+  const localizedCollections = displayCollections.map((collection) => ({
+    ...collection,
+    name: currentLanguage === 'ru' ? (collection.name_ru || collection.name) : collection.name,
+    models: collection.models.map((model) => currentLanguage === 'ru'
+      ? { ...model, name: model.name_ru || model.name, text: model.text_ru || model.text }
+      : model),
+  }));
   if (modelCount) modelCount.textContent = String(catalogModels.length);
+  if (countLabel) countLabel.textContent = translations[currentLanguage].countLabel;
 
-  const latestModels = [...(catalogModels.length ? catalogModels : fallbackModels)].sort((first, second) => {
-    const firstDate = Date.parse(first.released) || 0;
-    const secondDate = Date.parse(second.released) || 0;
-    return secondDate - firstDate || displayModels.indexOf(first) - displayModels.indexOf(second);
-  }).slice(0, 3);
-  latestGrid.replaceChildren(...latestModels.map(createLatestCard));
-  catalogGroups.replaceChildren(...displayCollections.map(createCollectionGroup));
+  catalogGroups.replaceChildren(...localizedCollections.map(createCollectionGroup));
   prepareImageTriggers();
   updateModelGridColumns();
 }
@@ -156,8 +263,10 @@ async function loadCatalog() {
     const response = await fetch('./content/catalog.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
     const data = await response.json();
+    currentCatalog = data;
     renderCatalog(data);
   } catch {
+    currentCatalog = {};
     renderCatalog({});
   }
 }
@@ -183,42 +292,90 @@ function setSiteLink(name, value) {
   });
 }
 
+function updateMembershipLinks() {
+  const provider = currentLanguage === 'ru' ? 'boosty' : 'patreon';
+  const otherProvider = currentLanguage === 'ru' ? 'patreon' : 'boosty';
+  setSiteLink('membership', siteLinksData[provider]);
+  setSiteLink('otherMembership', siteLinksData[otherProvider]);
+}
+
+function setContactEmail(value) {
+  if (typeof value !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) return;
+  const email = value.trim();
+  const copyText = document.querySelector('[data-contact-copy] [data-i18n="contactEmail"]');
+  const mailLink = document.querySelector('[data-contact-email]');
+  if (copyText) copyText.textContent = email;
+  if (mailLink) mailLink.href = `mailto:${email}`;
+}
+
 async function loadSiteLinks() {
   try {
     const response = await fetch(`./content/site.json?updated=${Date.now()}`, { cache: 'no-store' });
     if (!response.ok) throw new Error(`Site links request failed: ${response.status}`);
     const data = await response.json();
+    siteLinksData = data;
     setSiteLink('makerworld', data.makerworld);
+    setSiteLink('boosty', data.boosty);
     setSiteLink('patreon', data.patreon);
     setSiteLink('pinterest', data.pinterest);
-    setSiteLink('instagram', data.instagram);
+    setSiteLink('tiktok', data.tiktok);
+    setContactEmail(data.contactEmail);
+    updateMembershipLinks();
   } catch (error) {
     console.warn('Could not load site links from content/site.json.', error);
-    // Keep the safe fallback href values from index.html when settings are unavailable.
   }
 }
 
+let copyFeedbackTimer;
+document.querySelector('[data-contact-copy]')?.addEventListener('click', async () => {
+  const email = document.querySelector('[data-contact-copy] [data-i18n="contactEmail"]')?.textContent?.trim();
+  const feedback = document.querySelector('.copy-feedback');
+  if (!email || !feedback) return;
+  let copySucceeded = true;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(email);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      if (!copied) throw new Error('Clipboard copy was rejected');
+    }
+    feedback.textContent = translations[currentLanguage].copySuccess;
+  } catch {
+    copySucceeded = false;
+    feedback.textContent = translations[currentLanguage].copyFailure;
+  }
+  feedback.classList.toggle('is-error', !copySucceeded);
+  feedback.classList.remove('is-visible');
+  void feedback.offsetWidth;
+  feedback.classList.add('is-visible');
+  clearTimeout(copyFeedbackTimer);
+  copyFeedbackTimer = setTimeout(() => {
+    feedback.classList.remove('is-visible', 'is-error');
+    feedback.textContent = '';
+  }, 1800);
+});
+
 function restoreImageSource() {
   lastImageTrigger?.classList.remove('is-lightbox-source');
-  lastImageTrigger?.closest('.featured-card')?.classList.remove('is-lightbox-source');
 }
 
 function openImagePreview(source) {
   if (!imageModal.hidden || isClosingPreview) return;
   lastImageTrigger = source;
   const sourceRect = source.getBoundingClientRect();
-  const card = source.closest('.featured-card');
-  const title = source.dataset.title || card?.querySelector('h3')?.textContent || 'Model title';
-  const description = source.dataset.description || card?.querySelector('p')?.textContent || 'Model description';
+  const title = source.dataset.title || translations[currentLanguage].emptyName;
+  const description = source.dataset.description || translations[currentLanguage].emptyDescription;
   const sourceImage = source.querySelector('img');
-  const sourceTitle = card?.querySelector('h3');
-  const sourceDescription = card?.querySelector('p');
-  const sourceTextRect = sourceTitle && sourceDescription
-    ? getUnionRect(sourceTitle.getBoundingClientRect(), sourceDescription.getBoundingClientRect())
-    : sourceRect;
 
   source.classList.add('is-lightbox-source');
-  card?.classList.add('is-lightbox-source');
 
   modalTitle.textContent = title;
   modalDescription.textContent = description;
@@ -235,7 +392,12 @@ function openImagePreview(source) {
   } else {
     const placeholder = document.createElement('div');
     placeholder.className = 'modal-placeholder';
-    placeholder.innerHTML = '<span class="showcase-icon" aria-hidden="true"></span><span>No image</span>';
+    const icon = document.createElement('span');
+    icon.className = 'showcase-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = translations[currentLanguage].noImage;
+    placeholder.append(icon, label);
     modalImage.append(placeholder);
   }
 
@@ -248,9 +410,9 @@ function openImagePreview(source) {
   const targetCenterX = targetRect.left + targetRect.width / 2;
   const targetCenterY = targetRect.top + targetRect.height / 2;
   const startScale = Math.max(.08, Math.min(1, sourceRect.width / targetRect.width));
-  const textFromX = sourceTextRect.left + sourceTextRect.width / 2 - (targetTextRect.left + targetTextRect.width / 2);
-  const textFromY = sourceTextRect.top + sourceTextRect.height / 2 - (targetTextRect.top + targetTextRect.height / 2);
-  const textStartScale = Math.max(.16, Math.min(1, sourceTextRect.width / targetTextRect.width));
+  const textFromX = sourceRect.left + sourceRect.width / 2 - (targetTextRect.left + targetTextRect.width / 2);
+  const textFromY = sourceRect.top + sourceRect.height / 2 - (targetTextRect.top + targetTextRect.height / 2);
+  const textStartScale = Math.max(.16, Math.min(1, sourceRect.width / targetTextRect.width));
   modalImage.style.setProperty('--from-x', `${sourceCenterX - targetCenterX}px`);
   modalImage.style.setProperty('--from-y', `${sourceCenterY - targetCenterY}px`);
   modalImage.style.setProperty('--from-scale', startScale);
@@ -264,14 +426,6 @@ function openImagePreview(source) {
     modalDetails.style.visibility = '';
   });
   modalClose.focus();
-}
-
-function getUnionRect(firstRect, secondRect) {
-  const left = Math.min(firstRect.left, secondRect.left);
-  const top = Math.min(firstRect.top, secondRect.top);
-  const right = Math.max(firstRect.right, secondRect.right);
-  const bottom = Math.max(firstRect.bottom, secondRect.bottom);
-  return { left, top, width: right - left, height: bottom - top };
 }
 
 function closeImagePreview() {
@@ -296,15 +450,10 @@ function closeImagePreview() {
   const targetCenterX = targetRect.left + targetRect.width / 2;
   const targetCenterY = targetRect.top + targetRect.height / 2;
   const endScale = Math.max(.08, Math.min(1, sourceRect.width / targetRect.width));
-  const sourceTitle = lastImageTrigger.closest('.featured-card')?.querySelector('h3');
-  const sourceDescription = lastImageTrigger.closest('.featured-card')?.querySelector('p');
-  const sourceTextRect = sourceTitle && sourceDescription
-    ? getUnionRect(sourceTitle.getBoundingClientRect(), sourceDescription.getBoundingClientRect())
-    : sourceRect;
   const detailRect = modalDetails.getBoundingClientRect();
-  const textToX = sourceTextRect.left + sourceTextRect.width / 2 - (detailRect.left + detailRect.width / 2);
-  const textToY = sourceTextRect.top + sourceTextRect.height / 2 - (detailRect.top + detailRect.height / 2);
-  const textEndScale = Math.max(.16, Math.min(1, sourceTextRect.width / detailRect.width));
+  const textToX = sourceRect.left + sourceRect.width / 2 - (detailRect.left + detailRect.width / 2);
+  const textToY = sourceRect.top + sourceRect.height / 2 - (detailRect.top + detailRect.height / 2);
+  const textEndScale = Math.max(.16, Math.min(1, sourceRect.width / detailRect.width));
 
   modalImage.style.setProperty('--to-x', `${sourceCenterX - targetCenterX}px`);
   modalImage.style.setProperty('--to-y', `${sourceCenterY - targetCenterY}px`);
@@ -347,19 +496,19 @@ function prepareImageTrigger(source) {
 }
 
 function prepareImageTriggers(root = document) {
-  if (root instanceof Element && root.matches('.featured-image, .model-slot')) prepareImageTrigger(root);
-  root.querySelectorAll?.('.featured-image, .model-slot').forEach(prepareImageTrigger);
+  if (root instanceof Element && root.matches('.model-slot')) prepareImageTrigger(root);
+  root.querySelectorAll?.('.model-slot').forEach(prepareImageTrigger);
 }
 
 prepareImageTriggers();
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
-  const source = event.target.closest('.featured-image, .model-slot');
+  const source = event.target.closest('.model-slot');
   if (source) openImagePreview(source);
 });
 document.addEventListener('keydown', (event) => {
   if (!(event.target instanceof Element)) return;
-  const source = event.target.closest('.featured-image, .model-slot');
+  const source = event.target.closest('.model-slot');
   if (!source || (event.key !== 'Enter' && event.key !== ' ')) return;
   event.preventDefault();
   openImagePreview(source);
@@ -400,7 +549,11 @@ if (homePage && 'MutationObserver' in window) {
   contentObserver.observe(homePage, { childList: true, subtree: true });
 }
 
-renderCatalog({});
+document.querySelectorAll('[data-language]').forEach((button) => {
+  button.addEventListener('click', () => applyLanguage(button.dataset.language));
+});
+applyLanguage(currentLanguage, false);
+loadTranslations();
 loadCatalog();
 loadSiteLinks();
 

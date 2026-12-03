@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171716" />
-    <meta name="description" content="Fabbery — 3D models made for printing." />
-    <title>Fabbery — 3D models for printing</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="description" content="FABBERY — original 3D models designed to take shape." />
+    <title>FABBERY — 3D models for printing</title>
+    <link rel="stylesheet" href="styles.css?v=20261209" />
   </head>
   <body>
     <div class="ambient-orbs" aria-hidden="true">
@@ -22,8 +22,14 @@
       <span class="ambient-orb orb-ten"></span>
     </div>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Fabbery home">fabbery</a>
-      <span class="model-count"><span class="count-value">—</span> models released</span>
+      <a class="brand" href="/" aria-label="Fabbery home"><span class="brand-name" data-i18n="brandName">FABBERY</span><sup class="brand-copyright" aria-label="copyright">©</sup></a>
+      <div class="header-tools">
+        <span class="model-count"><span class="count-value">—</span> <span class="count-label" data-i18n="countLabel">models released</span></span>
+        <div class="language-switch" role="group" aria-label="Language selection">
+          <button type="button" class="language-button" data-language="ru" aria-pressed="false" lang="ru">RU</button>
+          <button type="button" class="language-button is-active" data-language="en" aria-pressed="true" lang="en">EN</button>
+        </div>
+      </div>
     </header>
     <main>
       <div class="pages-viewport">
@@ -31,54 +37,94 @@
           <section class="page-panel home-page" aria-labelledby="home-title">
             <div class="home-hero">
               <div class="intro">
-                <h1 id="home-title">Welcome to fabbery</h1>
-                <p>Explore the catalogue of models that take shape</p>
+                <h1 id="home-title" data-i18n="heroTitle">Welcome to fabbery</h1>
+                <p data-i18n="heroSubtitle">Explore the catalogue of models that take shape</p>
               </div>
               <div class="home-actions" aria-label="Fabbery links">
-                <a class="social-link" data-site-link="patreon" href="https://www.patreon.com/cw/fabbery" target="_blank" rel="noopener noreferrer">
-                  <span>Get access to all designs</span>
+                <a class="social-link" data-site-link="membership" href="https://www.patreon.com/cw/fabbery" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="joinPlatform">Join Patreon</span>
                 </a>
+              </div>
+              <div class="hero-notes">
+                <article class="hero-note note-one"><h2 data-i18n="heroNote1Title">Small worlds</h2><p data-i18n="heroNote1Text">Tiny characters, collectibles and playful objects.</p></article>
+                <article class="hero-note note-two"><h2 data-i18n="heroNote2Title">Built to scale</h2><p data-i18n="heroNote2Text">From architectural miniatures to display models.</p></article>
+                <article class="hero-note note-three"><h2 data-i18n="heroNote3Title">Design with purpose</h2><p data-i18n="heroNote3Text">Form, function and printability considered together.</p></article>
+                <article class="hero-note note-four"><h2 data-i18n="heroNote4Title">Room to explore</h2><p data-i18n="heroNote4Text">New ideas can move from one category to another.</p></article>
               </div>
             </div>
             <div class="home-content">
-              <section class="home-section featured-section" aria-labelledby="home-featured-title">
-                <h2 id="home-featured-title">Latest designs</h2>
-                <p class="section-lead">A quick look at the newest designs</p>
-                <div class="featured-grid" id="latest-grid"></div>
-              </section>
-              <section class="home-section benefits-section" aria-labelledby="benefits-title">
-                <h2 id="benefits-title">What you get with Patreon</h2>
-                <p class="patreon-intro">All models featured here are included in my paid Patreon membership - join the community and discover access to the full collection</p>
-                <div class="benefits-grid">
-                  <article class="benefit-item"><h3>Full collection access</h3><p>Access to the complete collection of fabbery designs</p></article>
-                  <article class="benefit-item"><h3>Vote on upcoming designs</h3><p>Help shape future releases by voting on new designs</p></article>
-                  <article class="benefit-item"><h3>Commercial use and sales</h3><p>Permission to use the models commercially and sell your printed creations</p></article>
-                </div>
-                <div class="gallery-description patreon-description">
-                  <p>Besides the models themselves, the paid Patreon membership also includes my personal <strong>3MF</strong> file, with settings adapted and <strong>tested by me on a Bambu Lab A1 mini</strong>, as well as <strong>high-quality</strong> photos and renders you can use for personal and commercial purposes</p>
-                </div>
-                <div class="patreon-action">
-                  <a class="social-link" data-site-link="patreon" href="https://www.patreon.com/cw/fabbery" target="_blank" rel="noopener noreferrer">Join Patreon</a>
-                </div>
-              </section>
               <section class="home-section catalog-section" id="home-gallery" aria-labelledby="catalog-title">
-                <h2 id="catalog-title">A complete gallery of 3D-printable designs</h2>
+                <h2 id="catalog-title" data-i18n="catalogTitle">A complete gallery of 3D-printable designs</h2>
                 <div class="model-groups" id="catalog-groups"></div>
               </section>
+              <section class="home-section platform-section" aria-labelledby="platforms-title">
+                <h2 id="platforms-title" data-i18n="platformsTitle">More from the studio</h2>
+                <p class="platform-intro" data-i18n="platformsIntro">Browse open designs, visual work, short videos and expanded catalog access.</p>
+                <div class="platform-grid">
+                  <article class="platform-card">
+                    <h3>MakerWorld</h3>
+                    <p data-i18n="makerworldText">Open designs and printable models.</p>
+                    <a class="text-link" data-site-link="makerworld" href="https://makerworld.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="makerworldCta">Browse MakerWorld</span><span aria-hidden="true"> ↗</span></a>
+                  </article>
+                  <article class="platform-card">
+                    <h3>Pinterest</h3>
+                    <p data-i18n="pinterestText">A gallery of models, renders and photos.</p>
+                    <a class="text-link" data-site-link="pinterest" href="https://pinterest.com/fabbery_3d" target="_blank" rel="noopener noreferrer"><span data-i18n="pinterestCta">View the gallery</span><span aria-hidden="true"> ↗</span></a>
+                  </article>
+                  <article class="platform-card">
+                    <h3>TikTok</h3>
+                    <p data-i18n="tiktokText">Short videos, process clips and studio moments.</p>
+                    <a class="text-link" data-site-link="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="tiktokCta">Watch on TikTok</span><span aria-hidden="true"> ↗</span></a>
+                  </article>
+                  <article class="platform-card platform-membership">
+                    <h3 data-i18n="membershipCardTitle">Patreon</h3>
+                    <p data-i18n="membershipCardText">Extended catalog access and commercial-use options.</p>
+                    <a class="text-link" data-site-link="membership" href="https://www.patreon.com/cw/fabbery" target="_blank" rel="noopener noreferrer"><span data-i18n="membershipCardCta">Open Patreon</span><span aria-hidden="true"> ↗</span></a>
+                    <div class="other-region-card">
+                      <p data-i18n="otherMembershipNote">For the Russian-language version, membership is available on Boosty.</p>
+                      <a class="text-link" data-site-link="otherMembership" href="https://boosty.to/" target="_blank" rel="noopener noreferrer"><span data-i18n="otherMembershipCta">Visit Boosty</span><span aria-hidden="true"> ↗</span></a>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <section class="home-section benefits-section" aria-labelledby="benefits-title">
+                <h2 id="benefits-title" data-i18n="benefitsTitle">What you get with Patreon</h2>
+                <p class="patreon-intro" data-i18n="benefitsIntro">All models featured here are included in my paid Patreon membership - join the community and discover access to the full collection</p>
+                <div class="benefits-grid">
+                  <article class="benefit-item"><h3 data-i18n="benefit1Title">Full collection access</h3><p data-i18n="benefit1Text">Access to the complete collection of fabbery designs</p></article>
+                  <article class="benefit-item"><h3 data-i18n="benefit2Title">Vote on upcoming designs</h3><p data-i18n="benefit2Text">Help shape future releases by voting on new designs</p></article>
+                  <article class="benefit-item"><h3 data-i18n="benefit3Title">Commercial use and sales</h3><p data-i18n="benefit3Text">Permission to use the models commercially and sell your printed creations</p></article>
+                </div>
+                <div class="gallery-description patreon-description">
+                  <p data-i18n="membershipDetails">Besides the models themselves, the paid Patreon membership also includes my personal 3MF file, with settings adapted and tested by me on a Bambu Lab A1 mini, as well as high-quality photos and renders you can use for personal and commercial purposes.</p>
+                </div>
+                <div class="patreon-action">
+                  <a class="social-link" data-site-link="membership" href="https://www.patreon.com/cw/fabbery" target="_blank" rel="noopener noreferrer" data-i18n="joinPlatform">Join Patreon</a>
+                </div>
+              </section>
+              <section class="home-section collab-section" aria-labelledby="collab-title">
+                <h2 id="collab-title" data-i18n="collabTitle">Commissions &amp; collaborations</h2>
+                <p data-i18n="collabText">For custom 3D models, architectural miniatures, product concepts or collaboration ideas, get in touch.</p>
+                <div class="contact-actions">
+                  <button class="collab-copy" type="button" data-contact-copy><span data-i18n="contactEmail">fabbery-f2p@proton.me</span><span class="copy-feedback" role="status" aria-live="polite" data-i18n="copyIdle"></span></button>
+                  <a class="collab-email" data-contact-email href="mailto:fabbery-f2p@proton.me"><span data-i18n="writeEmail">Write an email</span><span aria-hidden="true"> ↗</span></a>
+                </div>
+              </section>
               <section class="home-section about-section" aria-labelledby="about-title">
-                <h2 id="about-title">About fabbery</h2>
-                <p>Fabbery is the creator name I use for my work, and I want it to become associated with high-quality toys. I’m a young engineering student exploring 3D modeling and design, with a focus on creating durable, sturdy and structurally considered pieces made to scale to series production. Each one is designed to make a great gift, feel good to play with and look great on display</p>
+                <h2 id="about-title" data-i18n="aboutTitle">About fabbery</h2>
+                <p data-i18n="aboutText">Fabbery is the creator name I use for my work, and I want it to become associated with high-quality toys. I’m a young engineering student exploring 3D modeling and design, with a focus on creating durable, sturdy and structurally considered pieces made to scale to series production. Each one is designed to make a great gift, feel good to play with and look great on display</p>
               </section>
             </div>
             <footer class="site-footer">
               <div class="footer-main">
-                <span class="footer-brand">fabbery</span>
-                <span>© 2026 fabbery · All photos and works are original fabbery creations</span>
+                <span class="footer-brand"><span data-i18n="brandName">FABBERY</span><sup class="brand-copyright">©</sup></span>
+                <span data-i18n="copyright">2026 FABBERY · All photos and models are original works</span>
                 <div class="footer-links">
-                  <a data-site-link="makerworld" href="https://makerworld.com/" target="_blank" rel="noopener noreferrer">MakerWorld</a>
+                  <a data-site-link="boosty" href="https://boosty.to/" target="_blank" rel="noopener noreferrer">Boosty</a>
                   <a data-site-link="patreon" href="https://www.patreon.com/cw/fabbery" target="_blank" rel="noopener noreferrer">Patreon</a>
+                  <a data-site-link="makerworld" href="https://makerworld.com/" target="_blank" rel="noopener noreferrer">MakerWorld</a>
                   <a data-site-link="pinterest" href="https://pinterest.com/fabbery_3d" target="_blank" rel="noopener noreferrer">Pinterest</a>
-                  <a data-site-link="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+                  <a data-site-link="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
                 </div>
               </div>
             </footer>
@@ -97,6 +143,6 @@
         </div>
       </section>
     </div>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261210"></script>
   </body>
 </html>

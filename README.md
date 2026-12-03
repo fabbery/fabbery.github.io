@@ -15,7 +15,8 @@ The repository includes a `CNAME` file for `fabbery.world`. After DNS propagatio
 
 Open `https://fabbery.github.io/admin/` and sign in with a GitHub personal access token that can read and write repository contents.
 
-- **Model gallery** lets you create, rename and reorder collections, then manage model photos, names, descriptions and dates inside them
-- **Site links** manages Patreon, Pinterest and Instagram URLs
+- **Website copy (EN / RU)** lets you edit both language versions of headings and text
+- **Model gallery** lets you create and reorder collections, manage model photos and dates, and edit English and Russian names and descriptions
+- **Site links** manages MakerWorld, Patreon, Pinterest and TikTok URLs
 
-The three models with the newest `Added on` dates appear in **Latest designs**. Uploaded images are stored in `photos/`.
+Uploaded images are stored in `photos/`.

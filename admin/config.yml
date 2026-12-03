@@ -30,9 +30,112 @@ slug:
   encoding: ascii
 
 collections:
+  - name: translations
+    label: Website copy (EN / RU)
+    description: Edit headings and copy in both site languages.
+    files:
+      - name: copy
+        label: English and Russian text
+        file: content/translations.json
+        format: json
+        fields:
+          - name: en
+            label: English
+            widget: object
+            fields:
+              - { name: brandName, label: Header brand name, widget: string }
+              - { name: pageTitle, label: Browser title, widget: string }
+              - { name: pageDescription, label: Search description, widget: text }
+              - { name: countLabel, label: Model counter, widget: string }
+              - { name: heroTitle, label: Main heading, widget: string }
+              - { name: heroSubtitle, label: Main description, widget: text }
+              - { name: joinPlatform, label: Membership button, widget: string }
+              - { name: heroNote1Title, label: Design note 1 heading, widget: string }
+              - { name: heroNote1Text, label: Design note 1 text, widget: text }
+              - { name: heroNote2Title, label: Design note 2 heading, widget: string }
+              - { name: heroNote2Text, label: Design note 2 text, widget: text }
+              - { name: heroNote3Title, label: Design note 3 heading, widget: string }
+              - { name: heroNote3Text, label: Design note 3 text, widget: text }
+              - { name: heroNote4Title, label: Design note 4 heading, widget: string }
+              - { name: heroNote4Text, label: Design note 4 text, widget: text }
+              - { name: platformsTitle, label: Social platforms heading, widget: string }
+              - { name: platformsIntro, label: Social platforms introduction, widget: text }
+              - { name: makerworldText, label: MakerWorld description, widget: text }
+              - { name: makerworldCta, label: MakerWorld link text, widget: string }
+              - { name: pinterestText, label: Pinterest description, widget: text }
+              - { name: pinterestCta, label: Pinterest link text, widget: string }
+              - { name: tiktokText, label: TikTok description, widget: text }
+              - { name: tiktokCta, label: TikTok link text, widget: string }
+              - { name: membershipCardTitle, label: Membership platform name, widget: string }
+              - { name: membershipCardText, label: Membership description, widget: text }
+              - { name: membershipCardCta, label: Membership link text, widget: string }
+              - { name: otherMembershipNote, label: Other language platform note, widget: text }
+              - { name: otherMembershipCta, label: Other language platform link text, widget: string }
+              - { name: catalogTitle, label: Gallery heading, widget: string }
+              - { name: benefitsTitle, label: Membership heading, widget: string }
+              - { name: benefitsIntro, label: Membership introduction, widget: text }
+              - { name: benefit1Title, label: Benefit 1 heading, widget: string }
+              - { name: benefit1Text, label: Benefit 1 text, widget: text }
+              - { name: benefit2Title, label: Benefit 2 heading, widget: string }
+              - { name: benefit2Text, label: Benefit 2 text, widget: text }
+              - { name: benefit3Title, label: Benefit 3 heading, widget: string }
+              - { name: benefit3Text, label: Benefit 3 text, widget: text }
+              - { name: membershipDetails, label: Membership details, widget: text }
+              - { name: collabTitle, label: Collaboration heading, widget: string }
+              - { name: collabText, label: Collaboration text, widget: text }
+              - { name: aboutTitle, label: About section heading, widget: string }
+              - { name: aboutText, label: About text, widget: text }
+              - { name: copyright, label: Footer text, widget: string }
+          - name: ru
+            label: Русский
+            widget: object
+            fields:
+              - { name: brandName, label: Название в шапке, widget: string }
+              - { name: pageTitle, label: Заголовок вкладки браузера, widget: string }
+              - { name: pageDescription, label: Описание для поиска, widget: text }
+              - { name: countLabel, label: Подпись счётчика моделей, widget: string }
+              - { name: heroTitle, label: Главный заголовок, widget: string }
+              - { name: heroSubtitle, label: Описание на первом экране, widget: text }
+              - { name: joinPlatform, label: Кнопка подписки, widget: string }
+              - { name: heroNote1Title, label: Заголовок карточки 1, widget: string }
+              - { name: heroNote1Text, label: Текст карточки 1, widget: text }
+              - { name: heroNote2Title, label: Заголовок карточки 2, widget: string }
+              - { name: heroNote2Text, label: Текст карточки 2, widget: text }
+              - { name: heroNote3Title, label: Заголовок карточки 3, widget: string }
+              - { name: heroNote3Text, label: Текст карточки 3, widget: text }
+              - { name: heroNote4Title, label: Заголовок карточки 4, widget: string }
+              - { name: heroNote4Text, label: Текст карточки 4, widget: text }
+              - { name: platformsTitle, label: Заголовок соцсетей, widget: string }
+              - { name: platformsIntro, label: Описание блока соцсетей, widget: text }
+              - { name: makerworldText, label: Описание MakerWorld, widget: text }
+              - { name: makerworldCta, label: Ссылка MakerWorld, widget: string }
+              - { name: pinterestText, label: Описание Pinterest, widget: text }
+              - { name: pinterestCta, label: Ссылка Pinterest, widget: string }
+              - { name: tiktokText, label: Описание TikTok, widget: text }
+              - { name: tiktokCta, label: Ссылка TikTok, widget: string }
+              - { name: membershipCardTitle, label: Название площадки подписки, widget: string }
+              - { name: membershipCardText, label: Описание подписки, widget: text }
+              - { name: membershipCardCta, label: Ссылка на подписку, widget: string }
+              - { name: otherMembershipNote, label: Примечание о другой языковой версии, widget: text }
+              - { name: otherMembershipCta, label: Ссылка на другую площадку, widget: string }
+              - { name: catalogTitle, label: Заголовок галереи, widget: string }
+              - { name: benefitsTitle, label: Заголовок подписки, widget: string }
+              - { name: benefitsIntro, label: Вступление о подписке, widget: text }
+              - { name: benefit1Title, label: Заголовок преимущества 1, widget: string }
+              - { name: benefit1Text, label: Текст преимущества 1, widget: text }
+              - { name: benefit2Title, label: Заголовок преимущества 2, widget: string }
+              - { name: benefit2Text, label: Текст преимущества 2, widget: text }
+              - { name: benefit3Title, label: Заголовок преимущества 3, widget: string }
+              - { name: benefit3Text, label: Текст преимущества 3, widget: text }
+              - { name: membershipDetails, label: Детали подписки, widget: text }
+              - { name: collabTitle, label: Заголовок сотрудничества, widget: string }
+              - { name: collabText, label: Текст о заказах и сотрудничестве, widget: text }
+              - { name: aboutTitle, label: Заголовок раздела о ФАБРИКЕ, widget: string }
+              - { name: aboutText, label: Текст об авторе, widget: text }
+              - { name: copyright, label: Текст в подвале, widget: string }
   - name: gallery
     label: Model gallery
-    description: Create, rename and reorder gallery collections, then add model photos, descriptions and Added on dates inside them. The three freshest models appear in Latest designs
+    description: Create, rename and reorder gallery collections, then manage model names, descriptions, photos and Added on dates.
     files:
       - name: catalog
         label: Collections
@@ -48,6 +151,7 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { name: name, label: Collection name, widget: string }
+              - { name: name_ru, label: Collection name (Russian), widget: string, required: false }
               - name: models
                 label: Models in this collection
                 label_singular: model
@@ -58,19 +162,23 @@ collections:
                 summary: "{{fields.name}}"
                 fields:
                   - { name: name, label: Model name, widget: string }
+                  - { name: name_ru, label: Model name (Russian), widget: string, required: false }
                   - { name: text, label: Description, widget: text, required: false }
+                  - { name: text_ru, label: Description (Russian), widget: text, required: false }
                   - { name: photo, label: Photo, widget: image, required: false, choose_url: false, accept: "image/*" }
                   - { name: released, label: Added on, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}", required: true }
   - name: settings
     label: Site links
-    description: Manage the links used by the MakerWorld, Patreon, Pinterest and TikTok buttons
+    description: Manage Boosty, Patreon, MakerWorld, Pinterest and TikTok links
     files:
       - name: site
-        label: MakerWorld, Patreon, Pinterest and TikTok
+        label: Boosty, Patreon, MakerWorld, Pinterest and TikTok
         file: content/site.json
         format: json
         fields:
+          - { name: boosty, label: Boosty URL, widget: string, type: url, required: false }
           - { name: makerworld, label: MakerWorld URL, widget: string, type: url, required: false }
           - { name: patreon, label: Patreon URL, widget: string, type: url, required: false }
           - { name: pinterest, label: Pinterest URL, widget: string, type: url, required: false }
-          - { name: instagram, label: Instagram URL, widget: string, type: url, required: false }
+          - { name: tiktok, label: TikTok URL, widget: string, type: url, required: false }
+          - { name: contactEmail, label: Contact email, widget: string, required: false }
